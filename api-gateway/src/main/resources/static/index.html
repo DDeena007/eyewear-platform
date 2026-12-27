@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eyewear Order &amp; Inventory Platform</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+    <h1>Eyewear Order &amp; Inventory Platform</h1>
+    <p>Spring Boot microservices &middot; Spring Cloud Gateway &middot; Eureka &middot; Config Server &middot; Kafka &middot; MongoDB</p>
+</header>
+<main>
+    <section class="card">
+        <h2>Catalog <small>catalog-service &middot; MongoDB</small></h2>
+        <table>
+            <thead><tr><th>SKU</th><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Available</th><th>Reserved</th><th></th></tr></thead>
+            <tbody id="catalog"></tbody>
+        </table>
+    </section>
+    <section class="card">
+        <h2>Place Order <small>order-service &rarr; Kafka &rarr; inventory-service</small></h2>
+        <form id="order-form">
+            <input id="customer" placeholder="Customer name" required>
+            <select id="sku" required></select>
+            <input id="quantity" type="number" min="1" max="10" value="1" required>
+            <button type="submit">Place order</button>
+        </form>
+        <p id="message"></p>
+    </section>
+    <section class="card">
+        <h2>Orders <small>order-service &middot; H2</small></h2>
+        <table>
+            <thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Qty</th><th>Total</th><th>Status</th><th>Reason</th></tr></thead>
+            <tbody id="orders"></tbody>
+        </table>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
